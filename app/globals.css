@@ -1,26 +1,497 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Tailwind v4: CSS-first theme ─────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-sky:        #5c94fc;
+  --color-sky-dark:   #3a70d4;
+  --color-brick:      #d45500;
+  --color-brick-dark: #b53120;
+  --color-pipe:       #00a800;
+  --color-pipe-dark:  #006b00;
+  --color-pipe-light: #56d156;
+  --color-coin:       #fbd000;
+  --color-coin-dark:  #d4a000;
+  --color-ground:     #c84c0c;
+  --color-ground-dark:#8a3008;
+  --color-night:      #0a0e27;
+  --color-hud:        #181830;
+  --color-retro:      #f0e8c8;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-pixel: 'Press Start 2P', cursive;
+  --font-retro: 'VT323', monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Animations */
+  --animate-blockBounce: blockBounce 0.4s ease;
+  --animate-coinFloat:   coinFloat 2s ease-in-out infinite;
+  --animate-cloudMove:   cloudMove 20s linear infinite;
+  --animate-fadeInUp:    fadeInUp 0.6s ease forwards;
+  --animate-runnerBob:   runnerBob 0.4s ease-in-out infinite;
+  --animate-shimmer:     shimmer 2s linear infinite;
+
+  /* Keyframes */
+  @keyframes blockBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  @keyframes coinFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+  }
+
+  @keyframes cloudMove {
+    0%   { transform: translateX(110vw); }
+    100% { transform: translateX(-30vw); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes runnerBob {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-4px); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  @keyframes progressFill {
+    from { width: 0%; }
+    to   { width: 100%; }
   }
 }
 
+/* ─── Retro NES Palette Variables ─────────────────────────────────────────── */
+:root {
+  --sky: #5c94fc;
+  --sky-dark: #3a70d4;
+  --brick: #d45500;
+  --brick-dark: #b53120;
+  --pipe: #00a800;
+  --pipe-dark: #006b00;
+  --pipe-light: #56d156;
+  --coin: #fbd000;
+  --coin-dark: #d4a000;
+  --ground: #c84c0c;
+  --ground-dark: #8a3008;
+  --black: #000000;
+  --white: #fcfcfc;
+  --cloud: #ffffff;
+  --night: #0a0e27;
+  --star: #ffe066;
+  --red: #d01010;
+  --hud-bg: #181830;
+  --text-body: #f0e8c8;
+}
+
+/* ─── Dark / Bowser's Castle Theme ─────────────────────────────────────────── */
+[data-theme="dark"] {
+  --sky: #1a0a0a;
+  --sky-dark: #0d0505;
+  --brick: #8b0000;
+  --brick-dark: #5a0000;
+  --pipe: #4a0080;
+  --pipe-dark: #2a0050;
+  --pipe-light: #9b59b6;
+  --coin: #ff6600;
+  --coin-dark: #cc4400;
+  --ground: #2c1810;
+  --ground-dark: #1a0e08;
+  --night: #0a0205;
+  --star: #ff4444;
+  --red: #ff2020;
+  --hud-bg: #1a0808;
+  --text-body: #e8d0c0;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--sky);
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'VT323', monospace;
+  background-color: var(--sky);
+  color: var(--black);
+  overflow-x: hidden;
+}
+
+/* ─── Custom Cursor (desktop only) ─────────────────────────────────────────── */
+@media (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='4' y='4' width='16' height='16' rx='2' fill='%23fbd000' stroke='%23000' stroke-width='2'/%3E%3Ctext x='12' y='16' text-anchor='middle' font-size='10' fill='%23000' font-weight='bold'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E") 12 12, auto;
+  }
+
+  a, button, [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='4' y='4' width='20' height='20' rx='3' fill='%23fbd000' stroke='%23000' stroke-width='2'/%3E%3Ctext x='14' y='19' text-anchor='middle' font-size='14' fill='%23000' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E") 14 14, pointer;
+  }
+}
+
+/* ─── Typography helpers ───────────────────────────────────────────────────── */
+.font-pixel { font-family: 'Press Start 2P', cursive; }
+.font-retro { font-family: 'VT323', monospace; }
+
+/* ─── Pixel Border Utilities ───────────────────────────────────────────────── */
+.pixel-border {
+  box-shadow:
+    0 4px 0 0 var(--black),
+    4px 0 0 0 var(--black),
+    -4px 0 0 0 var(--black),
+    0 -4px 0 0 var(--black);
+}
+
+/* ─── Pixel Button ─────────────────────────────────────────────────────────── */
+.pixel-btn {
+  display: inline-block;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  padding: 10px 18px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  transition: transform 0.07s ease, box-shadow 0.07s ease;
+  letter-spacing: 0.05em;
+  border: 4px solid var(--black);
+}
+
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow: none !important;
+}
+
+.pixel-btn-red {
+  background: var(--brick);
+  color: var(--white);
+  box-shadow: 0 6px 0 0 var(--brick-dark);
+}
+
+.pixel-btn-red:hover { background: #e06510; }
+
+.pixel-btn-green {
+  background: var(--pipe);
+  color: var(--white);
+  box-shadow: 0 6px 0 0 var(--pipe-dark);
+}
+
+.pixel-btn-green:hover { background: #00c200; }
+
+.pixel-btn-gold {
+  background: var(--coin);
+  color: var(--black);
+  box-shadow: 0 6px 0 0 var(--coin-dark);
+}
+
+.pixel-btn-gold:hover { background: #ffe04a; }
+
+/* ─── Question Block ───────────────────────────────────────────────────────── */
+.question-block {
+  background: var(--coin);
+  border: 4px solid var(--black);
+  position: relative;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.question-block::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  height: 6px;
+  background: rgba(255,255,255,0.5);
+}
+
+.question-block:hover {
+  animation: blockBounce 0.4s ease;
+  filter: brightness(1.1);
+}
+
+/* ─── Ground Pattern ───────────────────────────────────────────────────────── */
+.ground-pattern {
+  background-color: var(--ground);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 12px,
+      rgba(0,0,0,0.2) 12px,
+      rgba(0,0,0,0.2) 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 24px,
+      rgba(0,0,0,0.2) 24px,
+      rgba(0,0,0,0.2) 26px
+    );
+}
+
+/* ─── Coin float ───────────────────────────────────────────────────────────── */
+.coin-icon {
+  display: inline-block;
+  animation: coinFloat 2s ease-in-out infinite;
+}
+
+/* ─── World label ──────────────────────────────────────────────────────────── */
+.world-label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: var(--coin);
+  letter-spacing: 0.15em;
+  text-shadow: 2px 2px 0 var(--black);
+}
+
+/* ─── Card hover — Mario jump arc ──────────────────────────────────────────── */
+.card-hover,
+.project-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.card-hover:hover,
+.project-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 16px 0 0 rgba(0,0,0,0.3) !important;
+}
+
+/* ─── Tech badge ───────────────────────────────────────────────────────────── */
+.tech-badge {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.45rem;
+  padding: 3px 6px;
+  background: var(--night);
+  color: var(--coin);
+  border: 2px solid var(--coin);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* ─── HUD bar ──────────────────────────────────────────────────────────────── */
+.hud-bar {
+  background: var(--hud-bg);
+  border-bottom: 4px solid var(--black);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.55rem;
+  color: var(--white);
+  letter-spacing: 0.08em;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--brick-dark); }
+::-webkit-scrollbar-thumb {
+  background: var(--coin);
+  border: 2px solid var(--black);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--coin-dark); }
+
+/* ─── Tailwind utilities used via class names ──────────────────────────────── */
+/* These are emitted since Tailwind v4 can't read the old config file */
+.text-coin        { color: var(--coin) !important; }
+.text-pipe-light  { color: var(--pipe-light) !important; }
+.bg-coin          { background-color: var(--coin) !important; }
+.bg-coin-dark     { background-color: var(--coin-dark) !important; }
+.bg-brick         { background-color: var(--brick) !important; }
+.bg-brick-dark    { background-color: var(--brick-dark) !important; }
+.bg-pipe          { background-color: var(--pipe) !important; }
+.bg-pipe-dark     { background-color: var(--pipe-dark) !important; }
+.bg-pipe-light    { background-color: var(--pipe-light) !important; }
+.bg-ground        { background-color: var(--ground) !important; }
+.bg-night         { background-color: var(--night) !important; }
+.bg-hud           { background-color: var(--hud-bg) !important; }
+.border-coin      { border-color: var(--coin) !important; }
+.border-pipe      { border-color: var(--pipe) !important; }
+.border-brick     { border-color: var(--brick) !important; }
+.text-retro       { color: var(--text-body) !important; }
+.animate-blockBounce { animation: blockBounce 0.4s ease; }
+.animate-coinFloat   { animation: coinFloat 2s ease-in-out infinite; }
+.animate-cloudMove   { animation: cloudMove 20s linear infinite; }
+.animate-fadeInUp    { animation: fadeInUp 0.6s ease forwards; }
+.animate-runnerBob   { animation: runnerBob 0.4s ease-in-out infinite; }
+.animate-shimmer     { animation: shimmer 2s linear infinite; }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   POLISH EFFECTS — coin burst, 1UP toast, konami, achievements, transitions
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Coin Burst Particles ─────────────────────────────────────────────────── */
+.coin-particle {
+  position: fixed;
+  z-index: 9999;
+  font-size: 16px;
+  pointer-events: none;
+  animation: coinBurst 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes coinBurst {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ─── 1UP Toast ────────────────────────────────────────────────────────────── */
+.oneup-toast {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9998;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  color: #56d156;
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
+  pointer-events: none;
+  animation: oneUpFloat 2s ease-out forwards;
+}
+
+@keyframes oneUpFloat {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-80px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-140px) scale(0.8);
+  }
+}
+
+/* ─── Achievement Toast ────────────────────────────────────────────────────── */
+.achievement-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9997;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  color: var(--coin, #fbd000);
+  background: rgba(0, 0, 0, 0.9);
+  border: 3px solid var(--coin, #fbd000);
+  padding: 12px 16px;
+  max-width: 320px;
+  line-height: 1.6;
+  box-shadow: 4px 4px 0 0 #000;
+  animation: achieveIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.achievement-out {
+  animation: achieveOut 0.3s ease forwards !important;
+}
+
+@keyframes achieveIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes achieveOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+/* ─── Pixel Transition Wipe (level change) ─────────────────────────────────── */
+.pixel-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  background: #000;
+  pointer-events: none;
+  animation: pixelWipe 0.6s ease-in-out forwards;
+}
+
+@keyframes pixelWipe {
+  0% {
+    clip-path: inset(50% 0);
+    opacity: 1;
+  }
+  40% {
+    clip-path: inset(0 0);
+    opacity: 1;
+  }
+  60% {
+    clip-path: inset(0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(50% 0);
+    opacity: 0;
+  }
+}
+
+/* ─── Konami Code: Star Power ──────────────────────────────────────────────── */
+.star-power {
+  animation: rainbowCycle 0.4s linear infinite !important;
+}
+
+.star-power * {
+  transition: none !important;
+}
+
+@keyframes rainbowCycle {
+  0%   { filter: hue-rotate(0deg)   brightness(1.1); }
+  25%  { filter: hue-rotate(90deg)  brightness(1.2); }
+  50%  { filter: hue-rotate(180deg) brightness(1.1); }
+  75%  { filter: hue-rotate(270deg) brightness(1.2); }
+  100% { filter: hue-rotate(360deg) brightness(1.1); }
+}
+
+/* ─── Screen Shake (Konami trigger) ────────────────────────────────────────── */
+.screen-shake {
+  animation: screenShake 0.5s ease !important;
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  10%      { transform: translate(-4px, 2px); }
+  20%      { transform: translate(4px, -2px); }
+  30%      { transform: translate(-3px, 4px); }
+  40%      { transform: translate(3px, -4px); }
+  50%      { transform: translate(-2px, 2px); }
+  60%      { transform: translate(4px, -1px); }
+  70%      { transform: translate(-4px, 3px); }
+  80%      { transform: translate(2px, -3px); }
+  90%      { transform: translate(-1px, 1px); }
 }
