@@ -87,63 +87,49 @@ export default function ProjectCard({ project, variant = "featured" }: ProjectCa
       </div>
 
       {/* ── Footer: links ── */}
-      <div className="px-4 pb-4 flex gap-2 flex-wrap items-center">
-        {project.github ? (
-          <Link
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pixel-btn pixel-btn-green text-[0.45rem] !py-1.5 !px-2.5"
-            onClick={handleLinkClick}
-            aria-label={`View ${project.title} on GitHub`}
-          >
-            🐙 GITHUB
-          </Link>
-        ) : (
-          <span
-            className="pixel-btn pixel-btn-green text-[0.45rem] !py-1.5 !px-2.5 opacity-40 cursor-not-allowed"
-            title="TODO: add GitHub link"
-            aria-label="GitHub link coming soon"
-          >
-            🐙 GITHUB
-          </span>
-        )}
+      {(project.github || project.githubServer || project.demo) && (
+        <div className="px-4 pb-4 flex gap-2 flex-wrap items-center">
+          {project.github && (
+            <Link
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-btn pixel-btn-green text-[0.45rem] !py-1.5 !px-2.5"
+              onClick={handleLinkClick}
+              aria-label={`View ${project.title} on GitHub`}
+            >
+              🐙 GITHUB
+            </Link>
+          )}
 
-        {/* Secondary server repo link for dual-repo projects */}
-        {project.githubServer && (
-          <Link
-            href={project.githubServer}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-pixel text-[0.38rem] text-coin/80 hover:text-coin transition-colors underline underline-offset-2"
-            onClick={handleLinkClick}
-            aria-label={`View ${project.title} server repo on GitHub`}
-          >
-            📦 SERVER →
-          </Link>
-        )}
+          {/* Secondary server repo link for dual-repo projects */}
+          {project.githubServer && (
+            <Link
+              href={project.githubServer}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-pixel text-[0.38rem] text-coin/80 hover:text-coin transition-colors underline underline-offset-2"
+              onClick={handleLinkClick}
+              aria-label={`View ${project.title} server repo on GitHub`}
+            >
+              📦 SERVER →
+            </Link>
+          )}
 
-        {project.demo ? (
-          <Link
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pixel-btn pixel-btn-gold text-[0.45rem] !py-1.5 !px-2.5"
-            onClick={handleLinkClick}
-            aria-label={`View live demo of ${project.title}`}
-          >
-            🚀 LIVE
-          </Link>
-        ) : (
-          <span
-            className="pixel-btn pixel-btn-gold text-[0.45rem] !py-1.5 !px-2.5 opacity-40 cursor-not-allowed"
-            title="TODO: add live demo link"
-            aria-label="Live demo coming soon"
-          >
-            🚀 DEMO
-          </span>
-        )}
-      </div>
+          {project.demo && (
+            <Link
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-btn pixel-btn-gold text-[0.45rem] !py-1.5 !px-2.5"
+              onClick={handleLinkClick}
+              aria-label={`View live demo of ${project.title}`}
+            >
+              🚀 LIVE
+            </Link>
+          )}
+        </div>
+      )}
     </article>
   );
 }

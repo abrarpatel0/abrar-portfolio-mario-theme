@@ -9,11 +9,11 @@ const TECH_GROUPS = [
     icon: "🖥️",
     color: "#5c94fc",
     techs: [
-      { name: "React",       icon: "⚛️",  level: 3 },
-      { name: "JavaScript",  icon: "🟨",  level: 4 },
-      { name: "HTML",        icon: "🌐",  level: 4 },
-      { name: "CSS",         icon: "🎨",  level: 4 },
-      { name: "Tailwind",    icon: "💨",  level: 4 },
+      { name: "React",      icon: "⚛️" },
+      { name: "JavaScript", icon: "🟨" },
+      { name: "HTML",       icon: "🌐" },
+      { name: "CSS",        icon: "🎨" },
+      { name: "Tailwind",   icon: "💨" },
     ],
   },
   {
@@ -22,11 +22,11 @@ const TECH_GROUPS = [
     icon: "⚙️",
     color: "#d45500",
     techs: [
-      { name: "Node.js",    icon: "🟢",  level: 3 },
-      { name: "Express.js", icon: "🚂",  level: 3 },
-      { name: "Appwrite",   icon: "🔐",  level: 3 },
-      { name: "Python",     icon: "🐍",  level: 3 },
-      { name: "Django",     icon: "🦄",  level: 2 },
+      { name: "Node.js",    icon: "🟢" },
+      { name: "Express.js", icon: "🚂" },
+      { name: "Appwrite",   icon: "🔐" },
+      { name: "Python",     icon: "🐍" },
+      { name: "Django",     icon: "🦄" },
     ],
   },
   {
@@ -35,10 +35,10 @@ const TECH_GROUPS = [
     icon: "🗄️",
     color: "#00a800",
     techs: [
-      { name: "MongoDB",    icon: "🍃",  level: 3 },
-      { name: "PostgreSQL", icon: "🐘",  level: 2 },
-      { name: "Firebase",   icon: "🔥",  level: 4 },
-      { name: "SQL",        icon: "📊",  level: 4 },
+      { name: "MongoDB",    icon: "🍃" },
+      { name: "PostgreSQL", icon: "🐘" },
+      { name: "Firebase",   icon: "🔥" },
+      { name: "SQL",        icon: "📊" },
     ],
   },
   {
@@ -48,9 +48,9 @@ const TECH_GROUPS = [
     color: "#fbd000",
     textColor: "#000",
     techs: [
-      { name: "React Native", icon: "📲", level: 3 },
-      { name: "Expo",         icon: "🧭", level: 4 },
-      { name: "Flutter",      icon: "🦋", level: 2 },
+      { name: "React Native", icon: "📲" },
+      { name: "Expo",         icon: "🧭" },
+      { name: "Flutter",      icon: "🦋" },
     ],
   },
   {
@@ -59,26 +59,12 @@ const TECH_GROUPS = [
     icon: "🔧",
     color: "#9b59b6",
     techs: [
-      { name: "Git",    icon: "🌿", level: 4 },
-      { name: "GitHub", icon: "🐙", level: 4 },
-      { name: "Figma",  icon: "🎭", level: 3 },
+      { name: "Git",    icon: "🌿" },
+      { name: "GitHub", icon: "🐙" },
+      { name: "Figma",  icon: "🎭" },
     ],
   },
 ];
-
-function LevelBar({ level, max = 5 }: { level: number; max?: number }) {
-  return (
-    <div className="flex gap-1 mt-1" role="meter" aria-valuenow={level} aria-valuemax={max} aria-label={`Skill level ${level} of ${max}`}>
-      {Array.from({ length: max }).map((_, i) => (
-        <div
-          key={i}
-          className="w-3 h-3 border-2 border-black"
-          style={{ background: i < level ? "var(--coin)" : "rgba(0,0,0,0.4)" }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function TechStack() {
   return (
@@ -95,7 +81,7 @@ export default function TechStack() {
           ▶ WORLD 2 · POWER-UPS ◀
         </div>
         <p className="font-retro text-center text-xl mb-12" style={{ color: "var(--text-body)" }}>
-          Collect all power-ups to unlock the full stack! 🍄
+          Core technologies and tools used across web, backend, and mobile projects. 🍄
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -125,49 +111,22 @@ export default function TechStack() {
               </div>
 
               {/* Tech items */}
-              <ul className="p-4 space-y-3">
+              <ul className="p-4 flex flex-wrap gap-2.5">
                 {group.techs.map((tech) => (
-                  <li
-                    key={tech.name}
-                    className="flex items-center justify-between cursor-pointer hover:bg-white/5 px-2 py-1 rounded transition-colors"
-                    onClick={triggerCoin}
-                    aria-label={`${tech.name}, skill level ${tech.level} of 5`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">{tech.icon}</span>
+                  <li key={tech.name}>
+                    <button
+                      type="button"
+                      onClick={triggerCoin}
+                      className="flex items-center gap-2 px-3 py-1.5 border-2 border-coin/60 bg-black/40 hover:bg-coin/20 hover:border-coin transition-colors cursor-pointer"
+                    >
+                      <span className="text-base" aria-hidden="true">{tech.icon}</span>
                       <span className="font-retro text-lg" style={{ color: "var(--text-body)" }}>
                         {tech.name}
                       </span>
-                    </div>
-                    <LevelBar level={tech.level} />
+                    </button>
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Legend */}
-        <div className="mt-10 flex justify-center items-center gap-4 flex-wrap">
-          <span className="font-pixel text-[0.45rem] text-white/50">SKILL LEVEL:</span>
-          {[
-            { label: "BASIC",   n: 1 },
-            { label: "LEARNING", n: 2 },
-            { label: "GOOD",    n: 3 },
-            { label: "SKILLED", n: 4 },
-            { label: "EXPERT",  n: 5 },
-          ].map((l) => (
-            <div key={l.label} className="flex items-center gap-1">
-              <div className="flex gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="w-2 h-2 border border-black"
-                    style={{ background: i < l.n ? "var(--coin)" : "rgba(255,255,255,0.15)" }}
-                  />
-                ))}
-              </div>
-              <span className="font-pixel text-[0.38rem] text-white/50">{l.label}</span>
             </div>
           ))}
         </div>

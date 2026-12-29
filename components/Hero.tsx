@@ -88,8 +88,9 @@ export default function Hero() {
       {/* Tagline */}
       <p className="font-retro text-lg sm:text-xl text-center max-w-xl mb-8 px-4 leading-relaxed"
          style={{ color: "var(--text-body)", textShadow: "1px 1px 0 #000" }}>
-        MSc IT student passionate about building modern, scalable,
-        and user-focused web applications. Let&apos;s power up your next project! 🍄
+        Final-year MSc IT student specializing in Full-Stack Development —
+        passionate about building modern, scalable, and user-focused web
+        applications. Let&apos;s power up your next project! 🍄
       </p>
 
       {/* CTA Buttons */}
@@ -115,15 +116,6 @@ export default function Hero() {
           aria-label="Contact Me"
         >
           🏰 CONTACT ME
-        </a>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pixel-btn pixel-btn-gold"
-          aria-label="Download Resume"
-        >
-          📜 RESUME
         </a>
       </div>
 

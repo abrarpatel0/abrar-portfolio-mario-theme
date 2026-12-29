@@ -3,22 +3,73 @@
 import { useState, useRef } from "react";
 import { spawnCoinBurst, showOneUpToast } from "./gameUtils";
 
-type FormState = "idle" | "loading" | "success" | "error";
+type FormState = "idle" | "loading" | "success" | "mailto" | "error";
+
+const EMAIL = "abrarpatelxr@gmail.com";
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+const FORMSPREE_ENDPOINT = FORMSPREE_ID
+  ? `https://formspree.io/f/${FORMSPREE_ID}`
+  : null;
 
 export default function Contact() {
   const [state, setState] = useState<FormState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setErrorMsg(`Could not copy automatically. Please email ${EMAIL} directly.`);
+      setState("error");
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setState("loading");
     setErrorMsg("");
 
     const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    if (!name) {
+      setErrorMsg("Please enter your name.");
+      setState("error");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrorMsg("Please enter a valid email address.");
+      setState("error");
+      return;
+    }
+
+    if (message.length < 5) {
+      setErrorMsg("Please write a short message (at least 5 characters).");
+      setState("error");
+      return;
+    }
+
+    // No Formspree endpoint configured — open pre-filled email draft honestly
+    if (!FORMSPREE_ENDPOINT) {
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Hi Abrar,\n\n${message}\n\n— ${name}\nReply-to: ${email}`
+      );
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      setState("mailto");
+      return;
+    }
+
+    setState("loading");
 
     try {
-      const res = await fetch("https://formspree.io/f/YOUR_FORMSPREE_ID", { // TODO: replace with your Formspree form ID
+      const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
@@ -34,12 +85,13 @@ export default function Contact() {
       } else {
         const json = await res.json().catch(() => ({}));
         setErrorMsg(
-          (json as { error?: string }).error ?? "Something went wrong. Try emailing directly!"
+          (json as { error?: string }).error ??
+            `Unable to send message right now. Please email ${EMAIL} directly.`
         );
         setState("error");
       }
     } catch {
-      setErrorMsg("Network error. Please email me directly at abrarpatelxr@gmail.com");
+      setErrorMsg(`Network error. Please email me directly at ${EMAIL}`);
       setState("error");
     }
   };
@@ -95,7 +147,7 @@ export default function Contact() {
               <h3 className="font-pixel text-[0.6rem] text-coin mb-6">SEND A MESSAGE</h3>
 
               {state === "success" ? (
-                <div className="text-center py-8">
+                <div className="text-center py-8" role="status">
                   <div className="text-4xl mb-4">🍄</div>
                   <p className="font-pixel text-[0.6rem] text-pipe-light leading-relaxed">
                     1UP! MESSAGE SENT!
@@ -103,6 +155,27 @@ export default function Contact() {
                   <p className="font-retro text-lg mt-2" style={{ color: "var(--text-body)" }}>
                     Message received! I&apos;ll reply soon. 🎉
                   </p>
+                </div>
+              ) : state === "mailto" ? (
+                <div className="text-center py-6 space-y-3" role="status">
+                  <div className="text-4xl">📧</div>
+                  <p className="font-pixel text-[0.55rem] text-coin leading-relaxed">
+                    EMAIL DRAFT OPENED
+                  </p>
+                  <p className="font-retro text-lg" style={{ color: "var(--text-body)" }}>
+                    Your email client should open with your message pre-filled. Hit send there, or email me directly at{" "}
+                    <a href={`mailto:${EMAIL}`} className="text-coin underline">
+                      {EMAIL}
+                    </a>
+                    .
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setState("idle")}
+                    className="pixel-btn pixel-btn-green text-[0.45rem]"
+                  >
+                    ↩ BACK TO FORM
+                  </button>
                 </div>
               ) : (
                 <form
@@ -185,8 +258,17 @@ export default function Contact() {
                     }`}
                     aria-busy={state === "loading"}
                   >
-                    {state === "loading" ? "SENDING…" : "🚀 SEND MESSAGE"}
+                    {state === "loading"
+                      ? "SENDING…"
+                      : FORMSPREE_ENDPOINT
+                        ? "🚀 SEND MESSAGE"
+                        : "📧 OPEN EMAIL DRAFT"}
                   </button>
+                  {!FORMSPREE_ENDPOINT && (
+                    <p className="font-retro text-base text-white/60 text-center">
+                      Opens your default email client pre-filled with your message.
+                    </p>
+                  )}
                 </form>
               )}
             </div>
@@ -239,6 +321,16 @@ export default function Contact() {
                 </div>
               </a>
             ))}
+
+            {/* Copy email helper */}
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="pixel-btn pixel-btn-gold text-[0.45rem] w-full text-center"
+              aria-label="Copy email address"
+            >
+              {copied ? "✓ EMAIL COPIED!" : "📋 COPY EMAIL ADDRESS"}
+            </button>
 
             {/* Availability badge */}
             <div

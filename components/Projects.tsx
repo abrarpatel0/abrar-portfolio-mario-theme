@@ -132,8 +132,7 @@ export default function Projects() {
           ▶ WORLD 3 · PROJECT LEVELS ◀
         </div>
         <p className="font-retro text-center text-xl mb-10" style={{ color: "var(--text-body)" }}>
-          Enter a level to explore the code. Some links are{" "}
-          <span className="text-coin font-pixel text-[0.45rem]">TODO</span> — stay tuned! 👾
+          Enter a level to explore the code and architecture. 👾
         </p>
 
         {/* Featured projects grid */}

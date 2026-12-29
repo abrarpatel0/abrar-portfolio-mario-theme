@@ -2,10 +2,10 @@
 
 const EDUCATION = [
   {
-    degree: "MScIT",
+    degree: "MSc IT",
     institution: "GLS University, Ahmedabad",
-    period: "2024 – Present",
-    note: "Currently pursuing",
+    period: "2025 – 2027 (Expected)",
+    note: "Final-year student · Full-Stack Development (2026–2027 session)",
     icon: "🎓",
   },
   {
@@ -19,24 +19,24 @@ const EDUCATION = [
 
 const BIO_POINTS = [
   {
-    icon: "🍄",
-    text: "Passionate about building scalable, user-focused web applications from idea to deployment.",
+    icon: "🎓",
+    text: "Final-year MSc IT student specializing in Full-Stack Development (GLS University, Ahmedabad).",
   },
   {
     icon: "⚡",
-    text: "Specialises in the MERN Stack (MongoDB, Express.js, React, Node.js) with hands-on Appwrite and Firebase experience.",
+    text: "Builds full-stack web apps with the MERN Stack (MongoDB, Express.js, React, Node.js), plus Appwrite and Firebase.",
   },
   {
     icon: "🗄️",
-    text: "Comfortable with both NoSQL and relational databases — MongoDB, PostgreSQL, Firebase Firestore.",
+    text: "Works with both NoSQL and relational databases — MongoDB, PostgreSQL, Firebase Firestore, and SQL.",
   },
   {
     icon: "📱",
-    text: "Extends into mobile with React Native (Expo) and Flutter for cross-platform apps.",
+    text: "Also builds cross-platform mobile apps with React Native (Expo) and Flutter.",
   },
   {
     icon: "🔍",
-    text: "Actively seeking MERN Stack, Full-Stack, and Software Development roles.",
+    text: "Seeking MERN Stack, Full-Stack, and Software Development internships or entry-level roles.",
   },
 ];
 
@@ -82,9 +82,9 @@ export default function About() {
               {/* Stats row */}
               <div className="grid grid-cols-3 gap-2 mt-6 border-t-2 border-white/20 pt-4">
                 {[
-                  { label: "MERN", value: "EXPERT" },
-                  { label: "MOBILE", value: "SKILLED" },
-                  { label: "ROLE", value: "OPEN" },
+                  { label: "STACK", value: "MERN" },
+                  { label: "MOBILE", value: "RN / EXPO" },
+                  { label: "STATUS", value: "OPEN" },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center">
                     <div className="font-pixel text-[0.38rem] text-white/50 mb-1">{stat.label}</div>
