@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Plays an 8-bit "coin collect" tone via Web Audio API.
@@ -45,11 +45,15 @@ export default function SoundToggle({ className = "" }: SoundToggleProps) {
   }, []);
 
   // Expose globally so other components can trigger coin sound
-  if (typeof window !== "undefined") {
-    (window as unknown as Record<string, unknown>).__playCoin = () => {
+  useEffect(() => {
+    const win = window as unknown as Record<string, unknown>;
+    win.__playCoin = () => {
       if (enabledRef.current) playPixelCoin();
     };
-  }
+    return () => {
+      delete win.__playCoin;
+    };
+  }, []);
 
   return (
     <button
